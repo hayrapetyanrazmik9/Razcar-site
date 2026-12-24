@@ -1,187 +1,366 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0e">
-<title>RAZCAR — Automotive Experience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#080a0d">
+<title>RAZCAR | Automotive Experience</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#080a0d;color:white;font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #b7d5f3}
 
-#intro{
-position:fixed;inset:0;z-index:10;
-background:#080a0d;
-display:flex;align-items:center;justify-content:center;
-overflow:hidden;
-transition:opacity 1.4s ease,visibility 1.4s;
-}
+:root{--accent:#b7d5f3;--muted:#9299a2}
+.screen{position:fixed;inset:0;display:none;background:#080a0d}
+.screen.active{display:flex}
 
+#intro{z-index:10;align-items:center;justify-content:center;overflow:hidden}
 .intro-image{
 position:absolute;inset:0;
-background:
-linear-gradient(90deg,rgba(4,6,9,.88),rgba(4,6,9,.25),rgba(4,6,9,.72)),
-linear-gradient(0deg,#080a0d 0%,transparent 55%),
-url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=90") center/cover;
-animation:carReveal 2.5s ease both;
+background:linear-gradient(90deg,#05070ad9,#05070a55,#05070ad9),
+linear-gradient(0deg,#080a0d,transparent 65%),
+url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=85") center/cover;
+animation:reveal 2.5s ease both
 }
-
-@keyframes carReveal{
-from{transform:scale(1.12);filter:brightness(.2)}
-to{transform:scale(1);filter:brightness(.85)}
-}
-
-.intro-content{
-position:relative;z-index:2;
-width:100%;text-align:center;
-padding:25px;
-animation:appear 2s ease both;
-}
-
-@keyframes appear{
-from{opacity:0;transform:translateY(35px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-.logo{
-font-size:clamp(55px,12vw,120px);
-font-weight:900;
-letter-spacing:.19em;
-text-shadow:0 5px 35px #000;
-}
-
-.logo span{color:#a8c8e8}
-
-.subtitle{
-margin-top:14px;
-letter-spacing:.45em;
-font-size:11px;
-color:#c7cbd0;
-}
-
-.line{
-width:75px;height:2px;
-background:#b7d5f3;
-margin:32px auto;
-box-shadow:0 0 15px #8bb9e8;
-}
-
-.start{
-background:transparent;
-border:1px solid rgba(255,255,255,.65);
-color:white;padding:17px 38px;
-letter-spacing:.22em;
-font-size:11px;
-transition:.4s;
-}
-
-.start:hover{
-background:white;color:#080a0d;
-box-shadow:0 0 35px #b7d5f3;
-}
-
-.intro-bottom{
-position:absolute;bottom:30px;left:0;width:100%;
-text-align:center;color:#858b92;
-font-size:9px;letter-spacing:.35em;
-}
+@keyframes reveal{from{transform:scale(1.12);filter:brightness(.2)}to{transform:scale(1);filter:brightness(.85)}}
+.intro-content{position:relative;text-align:center;padding:20px;animation:appear 2s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.logo{font-size:clamp(55px,12vw,120px);font-weight:900;letter-spacing:.19em}
+.logo span,.nav-logo span{color:var(--accent)}
+.subtitle{margin-top:14px;letter-spacing:.4em;font-size:11px;color:#c7cbd0}
+.line{width:75px;height:2px;background:var(--accent);margin:30px auto;box-shadow:0 0 15px var(--accent)}
+.start{background:transparent;border:1px solid #ffffff99;color:white;padding:17px 38px;letter-spacing:.2em;font-size:11px}
+.start:hover{background:white;color:#080a0d}
+.intro-bottom{position:absolute;bottom:30px;width:100%;text-align:center;color:#858b92;font-size:9px;letter-spacing:.35em}
 
 #home{
-position:fixed;inset:0;
-display:flex;align-items:center;
-opacity:0;visibility:hidden;
-transition:opacity 1.5s;
-background:
-linear-gradient(90deg,rgba(5,7,10,.9),rgba(5,7,10,.25)),
-url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=90") center/cover;
+background:linear-gradient(90deg,#05070aeb,#05070a70),
+url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=85") center/cover;
+align-items:center
 }
-
-#home.active{opacity:1;visibility:visible}
-
 nav{
-position:absolute;top:0;left:0;width:100%;
-padding:30px 5%;
-display:flex;justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #ffffff20;
+position:absolute;top:0;left:0;width:100%;padding:25px 6%;
+display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid #ffffff25;z-index:3
 }
-
-.nav-logo{font-weight:900;letter-spacing:.2em;font-size:23px}
-.nav-logo span{color:#a8c8e8}
-
-.nav-links{display:flex;gap:30px;font-size:10px;letter-spacing:.2em;color:#ddd}
-
+.nav-logo{font-size:22px;font-weight:900;letter-spacing:.2em}
+.nav-links{display:flex;gap:25px}
+.nav-links button{background:none;border:0;color:#ddd;font-size:10px;letter-spacing:.15em}
+.nav-links button:hover{color:var(--accent)}
 .hero{padding:0 8%;max-width:850px}
-.hero small{letter-spacing:.4em;color:#b7d5f3}
-.hero h1{
-font-size:clamp(45px,8vw,95px);
-line-height:.95;margin:25px 0;
-font-weight:900;letter-spacing:-.04em;
-}
+.hero small{letter-spacing:.4em;color:var(--accent)}
+.hero h1{font-size:clamp(45px,8vw,95px);line-height:.95;margin:25px 0;font-weight:900;letter-spacing:-.04em}
 .hero p{color:#c4c8cd;line-height:1.8;max-width:480px;font-size:14px}
+.primary{margin-top:32px;padding:17px 32px;background:#dce7f2;color:#10151b;border:0;font-size:11px;letter-spacing:.2em;font-weight:bold}
+.primary:hover{background:white;box-shadow:0 0 25px #b7d5f366}
 
-.explore{
-margin-top:35px;padding:17px 35px;
-background:#dce7f2;color:#10151b;border:0;
-font-size:11px;letter-spacing:.2em;font-weight:bold;
+#catalog{flex-direction:column;padding:105px 6% 35px;overflow:auto}
+.section-title{font-size:clamp(30px,6vw,55px);font-weight:900}
+.section-sub{color:var(--muted);font-size:11px;letter-spacing:.2em;margin-top:10px}
+.car-card{
+margin-top:35px;max-width:750px;width:100%;
+border:1px solid #ffffff25;background:#11151b;
+position:relative;overflow:hidden
 }
+.car-photo{
+width:100%;height:280px;
+background:linear-gradient(0deg,#080a0d 0%,transparent 65%),
+url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85") center/cover
+}
+.car-info{padding:22px}
+.car-info small{color:var(--accent);letter-spacing:.25em;font-size:10px}
+.car-info h2{font-size:28px;margin:10px 0}
+.car-info p{color:#9da4ad;font-size:12px;line-height:1.7}
+.car-info button{margin-top:20px}
+.back{position:absolute;top:25px;left:6%;z-index:5;background:none;border:0;color:white;letter-spacing:.15em;font-size:11px}
+.back:hover{color:var(--accent)}
+
+#studio{flex-direction:column}
+#stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#252d36 0%,#11151b 43%,#080a0d 80%)}
+#viewer{width:100%;height:100%;display:block;touch-action:none}
+.studio-top{position:absolute;top:0;left:0;width:100%;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.studio-top button{pointer-events:auto;background:#ffffff12;border:1px solid #ffffff35;color:white;padding:12px 16px;font-size:10px;letter-spacing:.12em}
+.studio-title{position:absolute;top:17%;left:6%;pointer-events:none}
+.studio-title small{color:var(--accent);letter-spacing:.3em;font-size:10px}
+.studio-title h2{font-size:clamp(30px,7vw,65px);font-weight:900;margin-top:10px}
+.studio-title p{font-size:11px;color:#aab0b8;margin-top:8px;letter-spacing:.15em}
+.studio-bottom{position:absolute;bottom:0;left:0;width:100%;padding:20px 6%;background:linear-gradient(transparent,#080a0df2);display:flex;justify-content:space-between;align-items:end;gap:12px}
+.studio-bottom p{font-size:10px;color:#aeb4bc;line-height:1.8}
+.studio-bottom button{background:#dce7f2;color:#10151b;border:0;padding:14px 18px;font-size:10px;letter-spacing:.1em}
+#status{position:absolute;top:48%;left:0;width:100%;text-align:center;color:#c4d9ef;font-size:12px;letter-spacing:.15em;padding:15px;pointer-events:none}
+#status.error{color:#ff9c9c}
+#loader{position:absolute;bottom:90px;left:6%;width:88%;height:2px;background:#ffffff20}
+#loader-bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.hidden{display:none!important}
 
 @media(max-width:600px){
-nav{padding:22px 6%}
-.nav-links{gap:12px;font-size:8px}
+nav{padding:20px 5%}
+.nav-logo{font-size:18px}
+.nav-links{gap:12px}
+.nav-links button{font-size:8px}
 .hero{padding:0 7%}
 .hero p{font-size:12px}
+#catalog{padding:90px 6% 25px}
+.car-photo{height:220px}
+.studio-title{top:19%}
+.studio-title h2{font-size:36px}
+.studio-bottom{padding:15px 5%}
+.studio-bottom p{font-size:9px}
+.studio-bottom button{padding:13px 12px;font-size:9px}
 }
 </style>
 </head>
 
 <body>
 
-<section id="intro">
+<!-- INTRO -->
+<section id="intro" class="screen active">
 <div class="intro-image"></div>
-
 <div class="intro-content">
 <div class="logo">RAZ<span>CAR</span></div>
 <div class="subtitle">AUTOMOTIVE EXPERIENCE</div>
 <div class="line"></div>
 <button class="start" onclick="startExperience()">START EXPERIENCE</button>
 </div>
-
 <div class="intro-bottom">A NEW AUTOMOTIVE WORLD</div>
 </section>
 
-<main id="home">
+<!-- HOME -->
+<main id="home" class="screen">
 <nav>
 <div class="nav-logo">RAZ<span>CAR</span></div>
 <div class="nav-links">
-<span>HOME</span>
-<span>CATALOG</span>
-<span>GARAGE</span>
+<button onclick="goHome()">HOME</button>
+<button onclick="showCatalog()">CATALOG</button>
+<button onclick="showCatalog()">GARAGE</button>
 </div>
 </nav>
-
 <div class="hero">
 <small>WELCOME TO RAZCAR</small>
 <h1>BUILD YOUR<br>OWN LEGEND.</h1>
-<p>
-Discover a new automotive world.
-Choose your car, redefine its character
-and create something truly yours.
-</p>
-<button class="explore" onclick="alert('CAR CATALOG — COMING SOON')">
-EXPLORE THE WORLD
-</button>
+<p>Discover a new automotive world. Choose your car, redefine its character and create something truly yours.</p>
+<button class="primary" onclick="showCatalog()">EXPLORE THE WORLD</button>
 </div>
 </main>
 
-<script>
-function startExperience(){
-document.getElementById("intro").style.opacity="0";
-document.getElementById("intro").style.visibility="hidden";
-document.getElementById("home").classList.add("active");
+<!-- CATALOG -->
+<section id="catalog" class="screen">
+<button class="back" onclick="goHome()">← BACK TO HOME</button>
+<div class="section-title">CAR COLLECTION</div>
+<div class="section-sub">CHOOSE YOUR MACHINE</div>
+
+<div class="car-card">
+<div class="car-photo"></div>
+<div class="car-info">
+<small>2005 · FORD · MUSTANG</small>
+<h2>Mustang V6</h2>
+<p>American muscle. Pure character. Enter the studio and explore your Mustang in 3D.</p>
+<button class="primary" onclick="openStudio()">ENTER 3D STUDIO →</button>
+</div>
+</div>
+</section>
+
+<!-- 3D STUDIO -->
+<section id="studio" class="screen">
+<div id="stage">
+<canvas id="viewer"></canvas>
+</div>
+
+<div class="studio-top">
+<button onclick="backToCatalog()">← CATALOG</button>
+<div class="nav-logo">RAZ<span>CAR</span></div>
+</div>
+
+<div class="studio-title">
+<small>RAZCAR 3D EXPERIENCE</small>
+<h2>FORD MUSTANG</h2>
+<p>2005 · V6 · AMERICAN MUSCLE</p>
+</div>
+
+<div id="status">PREPARING 3D STUDIO...</div>
+<div id="loader"><div id="loader-bar"></div></div>
+
+<div class="studio-bottom">
+<p>DRAG TO ROTATE<br>PINCH TO ZOOM</p>
+<button onclick="toggleRotation()" id="rotateBtn">AUTO ROTATION: ON</button>
+</div>
+</section>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas = document.getElementById('viewer');
+const status = document.getElementById('status');
+const bar = document.getElementById('loader-bar');
+
+let renderer, scene, camera, controls, car;
+let initialized = false;
+let autoRotate = true;
+let animationId = null;
+
+function setStatus(message, error=false){
+ status.textContent=message;
+ status.classList.toggle('error',error);
+ status.classList.remove('hidden');
 }
+
+function resize(){
+ if(!renderer || !camera) return;
+ const w=canvas.clientWidth;
+ const h=canvas.clientHeight;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+}
+
+function initialize(){
+ if(initialized) return;
+ initialized=true;
+
+ try{
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x11151b);
+
+  camera=new THREE.PerspectiveCamera(38,1,0.1,1000);
+  camera.position.set(5,3,7);
+
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.3;
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x303746,2));
+
+  const key=new THREE.DirectionalLight(0xffffff,3);
+  key.position.set(5,8,6);
+  scene.add(key);
+
+  const rim=new THREE.DirectionalLight(0x8bb9e8,3);
+  rim.position.set(-5,4,-5);
+  scene.add(rim);
+
+  const floor=new THREE.Mesh(
+   new THREE.CircleGeometry(8,80),
+   new THREE.MeshStandardMaterial({color:0x171c23,roughness:.75,metalness:.25})
+  );
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=-.04;
+  scene.add(floor);
+
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;
+  controls.dampingFactor=.06;
+  controls.minDistance=2;
+  controls.maxDistance=14;
+  controls.maxPolarAngle=Math.PI/2;
+  controls.autoRotate=autoRotate;
+  controls.autoRotateSpeed=1.1;
+  controls.target.set(0,0.7,0);
+
+  resize();
+  window.addEventListener('resize',resize);
+
+  setStatus('LOADING FORD MUSTANG...');
+
+  const loader=new GLTFLoader();
+  loader.load(
+   './Models/2005_ford_mustang_v6.glb',
+   function(gltf){
+    car=gltf.scene;
+
+    const box=new THREE.Box3().setFromObject(car);
+    const size=box.getSize(new THREE.Vector3());
+    const center=box.getCenter(new THREE.Vector3());
+
+    const maxDim=Math.max(size.x,size.y,size.z);
+    if(!maxDim || !Number.isFinite(maxDim)){
+      setStatus('MODEL DIMENSIONS ERROR',true);
+      return;
+    }
+
+    const scale=4/maxDim;
+    car.scale.setScalar(scale);
+
+    car.position.x=-center.x*scale;
+    car.position.y=-box.min.y*scale;
+    car.position.z=-center.z*scale;
+
+    scene.add(car);
+
+    controls.target.set(0,1.05,0);
+    camera.position.set(5,3,7);
+    controls.update();
+
+    setStatus('FORD MUSTANG READY');
+    bar.style.width='100%';
+    setTimeout(()=>status.classList.add('hidden'),1800);
+    setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1000);
+   },
+   function(xhr){
+    if(xhr.total){
+     const progress=(xhr.loaded/xhr.total)*100;
+     bar.style.width=progress+'%';
+     setStatus('LOADING MODEL '+Math.round(progress)+'%');
+    }
+   },
+   function(error){
+    console.error('GLB loading error:',error);
+    setStatus('MODEL NOT FOUND. CHECK Models FOLDER AND FILE NAME.',true);
+   }
+  );
+
+  animate();
+
+ }catch(error){
+  console.error(error);
+  setStatus('3D ENGINE ERROR: '+error.message,true);
+ }
+}
+
+function animate(){
+ animationId=requestAnimationFrame(animate);
+ if(controls) controls.update();
+ if(renderer && scene && camera) renderer.render(scene,camera);
+}
+
+window.toggleRotation=function(){
+ autoRotate=!autoRotate;
+ if(controls) controls.autoRotate=autoRotate;
+ document.getElementById('rotateBtn').textContent='AUTO ROTATION: '+(autoRotate?'ON':'OFF');
+};
+
+window.openStudio=function(){
+ showScreen('studio');
+ document.getElementById('loader').classList.remove('hidden');
+ document.getElementById('loader-bar').style.width='0';
+ setStatus('PREPARING 3D STUDIO...');
+ setTimeout(()=>{
+  initialize();
+  resize();
+ },150);
+};
+
+window.addEventListener('beforeunload',()=>{
+ if(animationId) cancelAnimationFrame(animationId);
+ if(renderer) renderer.dispose();
+});
+</script>
+
+<script>
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function startExperience(){showScreen('home')}
+function goHome(){showScreen('home')}
+function showCatalog(){showScreen('catalog')}
+function backToCatalog(){showScreen('catalog')}
 </script>
 
 </body>
